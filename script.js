@@ -123,6 +123,45 @@ document.addEventListener('DOMContentLoaded', function() {
         
         lastScrollTop = scrollTop;
     });
+    
+    // レスポンシブ対応の追加機能
+    function handleResize() {
+        const isMobile = window.innerWidth <= 768;
+        const isSmallMobile = window.innerWidth <= 480;
+        
+        // モバイル時のタッチ操作最適化
+        if (isMobile) {
+            document.body.classList.add('mobile');
+        } else {
+            document.body.classList.remove('mobile');
+        }
+        
+        // 小型モバイル時の追加最適化
+        if (isSmallMobile) {
+            document.body.classList.add('small-mobile');
+        } else {
+            document.body.classList.remove('small-mobile');
+        }
+        
+        // 横向きモードの検出
+        if (window.innerWidth > window.innerHeight && window.innerWidth <= 768) {
+            document.body.classList.add('landscape');
+        } else {
+            document.body.classList.remove('landscape');
+        }
+    }
+    
+    // 初期化とリサイズ時の処理
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    window.addEventListener('orientationchange', function() {
+        setTimeout(handleResize, 100);
+    });
+    
+    // タッチデバイスでのホバー効果無効化
+    if ('ontouchstart' in window) {
+        document.body.classList.add('touch-device');
+    }
 });
 
 // 追加のスタイル（CSSで制御できない場合のJavaScript補完）
